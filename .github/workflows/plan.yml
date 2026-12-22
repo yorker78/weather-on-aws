@@ -1,0 +1,25 @@
+name: Plan
+
+on: pull_request
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: 1.17.3
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ secrets.AWS_PLAN_ROLE_ARN }}
+          aws-region: us-east-2
+          mask-aws-account-id: true
+      - run: terraform fm -check -recursive
+      - run: terraform init
+      - run: terraform validate
+      - run: terraform plan -lock=false
