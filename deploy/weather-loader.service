@@ -1,0 +1,13 @@
+[Unit]
+Description=Load weather data
+Wants=network-online.target
+Requires=docker.service
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/opt/weather
+ExecStartPre=-/usr/bin/git pull --ff-only
+ExecStart=/usr/bin/docker compose --env-file /data/weather.env run --rm --build loader
+TimeoutStartSec=15min
