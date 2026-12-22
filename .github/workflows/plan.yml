@@ -19,7 +19,7 @@ jobs:
           role-to-assume: ${{ secrets.AWS_PLAN_ROLE_ARN }}
           aws-region: us-east-2
           mask-aws-account-id: true
-      - run: terraform fm -check -recursive
+      - run: terraform fmt -check -recursive
       - run: terraform init
       - run: terraform validate
       - run: terraform plan -lock=false
