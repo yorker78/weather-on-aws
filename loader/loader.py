@@ -1,6 +1,9 @@
+import json
 import os
 import sys
+from datetime import UTC, datetime
 
+import boto3
 import psycopg
 import requests
 
@@ -12,9 +15,9 @@ COMPASS =  ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE',
             'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW']
 
 def check_environment():
-    missing = [n for n in ("DB_USER", "DB_PASS", "DB_HOST") if not os.getenv(n)]
+    missing = [n for n in ('DB_USER', 'DB_PASS', 'DB_HOST') if not os.getenv(n)]
     if missing:
-        sys.exit(f"Missing: {', '.join(missing)}")
+        sys.exit(f'Missing: {", ".join(missing)}')
 
 def c_to_f(temp_c):
     if temp_c is None:
@@ -127,13 +130,29 @@ def store_observations(observations):
                     ON CONFLICT DO NOTHING
                     ''', observations)
 
+def store_raw(name, data):
+    raw_bucket = os.getenv('RAW_BUCKET')
+    if not raw_bucket:
+        return
+    key = name + '/' + datetime.now(UTC).strftime('%Y/%m/%d/%H%M%S') + '.json'
+    body = json.dumps(data)
+    s3 = boto3.client('s3', region_name='us-east-2')
+    s3.put_object(
+        Bucket=raw_bucket,
+        Key=key,
+        Body=body,
+        ContentType='application/json'
+    )
+
 if __name__ == '__main__':
     check_environment()
     
     raw_forecasts = get_forecasts()
+    store_raw('forecasts', raw_forecasts)
     forecasts = clean_forecasts(raw_forecasts)
     store_forecasts(forecasts)
     
     raw_observations = get_observations()
+    store_raw('observations', raw_observations)
     observations = clean_observations(raw_observations)
     store_observations(observations)

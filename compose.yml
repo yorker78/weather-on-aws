@@ -20,6 +20,7 @@ services:
       DB_HOST: db
       DB_USER: ${DB_USER}
       DB_PASS: ${DB_PASS}
+      RAW_BUCKET: ${RAW_BUCKET-billyyork-weather-raw}
     depends_on:
       db:
         condition: service_healthy
