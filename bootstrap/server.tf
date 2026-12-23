@@ -37,3 +37,17 @@ resource "aws_iam_role_policy" "github_apply_pass_server" {
     }]
   })
 }
+
+resource "aws_iam_role_policy" "server_put_s3" {
+  name = "put-raw-weather"
+  role = aws_iam_role.server.name
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect   = "Allow"
+      Action   = "s3:PutObject"
+      Resource = "arn:aws:s3:::billyyork-weather-raw/*"
+    }]
+  })
+}
