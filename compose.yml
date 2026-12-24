@@ -24,6 +24,19 @@ services:
     depends_on:
       db:
         condition: service_healthy
+  
+  api:
+    build: ./api
+    environment:
+      DB_HOST: db
+      DB_USER: ${DB_USER}
+      DB_PASS: ${DB_PASS}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports: ["127.0.0.1:8000:8000"]
+    volumes:
+      - ./accuracy.sql:/app/accuracy.sql:ro
 
 volumes:
   pgdata:
