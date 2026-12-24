@@ -144,6 +144,15 @@ def store_raw(name, data):
         ContentType='application/json'
     )
 
+def report_success():
+    if not os.getenv('RAW_BUCKET'):
+        return
+    cloudwatch = boto3.client('cloudwatch', region_name='us-east-2')
+    cloudwatch.put_metric_data(
+        Namespace='Weather',
+        MetricData=[{'MetricName':'LoadSucceeded', 'Value':1}]
+    )
+
 if __name__ == '__main__':
     check_environment()
     
@@ -156,3 +165,5 @@ if __name__ == '__main__':
     store_raw('observations', raw_observations)
     observations = clean_observations(raw_observations)
     store_observations(observations)
+    
+    report_success()

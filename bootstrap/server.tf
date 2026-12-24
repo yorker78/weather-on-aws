@@ -51,3 +51,22 @@ resource "aws_iam_role_policy" "server_put_s3" {
     }]
   })
 }
+
+resource "aws_iam_role_policy" "server_put_metrics" {
+  name = "put-weather-metrics"
+  role = aws_iam_role.server.name
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect   = "Allow"
+      Action   = "cloudwatch:PutMetricData"
+      Resource = "*"
+      Condition = {
+        StringEquals = {
+          "cloudwatch:namespace" = "Weather"
+        }
+      }
+    }]
+  })
+}
