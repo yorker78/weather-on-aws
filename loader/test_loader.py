@@ -20,7 +20,7 @@ def make_forecast():
                     'temperatureUnit': 'F',
                     'dewpoint': {
                         'unitCode': 'wmoUnit:degC',
-                        'value': 0,
+                        'value': 10,
                     },
                     'relativeHumidity': {
                         'value': 79
@@ -45,7 +45,7 @@ def make_observation():
                     },
                     'dewpoint': {
                         'unitCode': 'wmoUnit:degC',
-                        'value': 0,
+                        'value': 10,
                     },
                     'relativeHumidity': {
                         'value': 50
@@ -113,7 +113,7 @@ def test_clean_forecasts_normal():
     assert forecast[0]['valid_at'] == '2026-12-21T20:00:00-06:00'
     assert forecast[0]['issued_at'] == '2026-12-22T01:41:27+00:00'
     assert forecast[0]['temperature_f'] == 32
-    assert forecast[0]['dewpoint_f'] == 32
+    assert forecast[0]['dewpoint_f'] == 50
     assert forecast[0]['humidity_pct'] == 79
     assert forecast[0]['wind_mph'] == 15
     assert forecast[0]['wind_direction'] == 'SE'
@@ -127,7 +127,7 @@ def test_clean_forecasts_dry():
     assert forecast[0]['valid_at'] == '2026-12-21T20:00:00-06:00'
     assert forecast[0]['issued_at'] == '2026-12-22T01:41:27+00:00'
     assert forecast[0]['temperature_f'] == 32
-    assert forecast[0]['dewpoint_f'] == 32
+    assert forecast[0]['dewpoint_f'] == 50
     assert forecast[0]['humidity_pct'] == 79
     assert forecast[0]['wind_mph'] == 15
     assert forecast[0]['wind_direction'] == 'SE'
@@ -142,7 +142,7 @@ def test_clean_forecasts_calm():
     assert forecast[0]['valid_at'] == '2026-12-21T20:00:00-06:00'
     assert forecast[0]['issued_at'] == '2026-12-22T01:41:27+00:00'
     assert forecast[0]['temperature_f'] == 32
-    assert forecast[0]['dewpoint_f'] == 32
+    assert forecast[0]['dewpoint_f'] == 50
     assert forecast[0]['humidity_pct'] == 79
     assert forecast[0]['wind_mph'] == 0
     assert forecast[0]['wind_direction'] is None
@@ -156,7 +156,7 @@ def test_clean_forecasts_variable_wind():
     assert forecast[0]['valid_at'] == '2026-12-21T20:00:00-06:00'
     assert forecast[0]['issued_at'] == '2026-12-22T01:41:27+00:00'
     assert forecast[0]['temperature_f'] == 32
-    assert forecast[0]['dewpoint_f'] == 32
+    assert forecast[0]['dewpoint_f'] == 50
     assert forecast[0]['humidity_pct'] == 79
     assert forecast[0]['wind_mph'] == 15
     assert forecast[0]['wind_direction'] == 'SE'
@@ -195,7 +195,7 @@ def test_clean_observations_normal():
     assert observation[0]['station_id'] == 'KMKE'
     assert observation[0]['observed_at'] == '2026-12-21T20:00:00-06:00'
     assert observation[0]['temperature_f'] == 32
-    assert observation[0]['dewpoint_f'] == 32
+    assert observation[0]['dewpoint_f'] == 50
     assert observation[0]['humidity_pct'] == 50
     assert observation[0]['wind_mph'] == 16.106688
     assert observation[0]['wind_direction'] == 'SE'
@@ -208,7 +208,7 @@ def test_clean_observations_dry():
     assert observation[0]['station_id'] == 'KMKE'
     assert observation[0]['observed_at'] == '2026-12-21T20:00:00-06:00'
     assert observation[0]['temperature_f'] == 32
-    assert observation[0]['dewpoint_f'] == 32
+    assert observation[0]['dewpoint_f'] == 50
     assert observation[0]['humidity_pct'] == 50
     assert observation[0]['wind_mph'] == 16.106688
     assert observation[0]['wind_direction'] == 'SE'
