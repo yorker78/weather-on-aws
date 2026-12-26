@@ -1,0 +1,48 @@
+name: Test
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  loader:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: 
+          python-version: '3.15'
+      - run: pip install -r loader/requirements.txt pytest==9.2.0
+      - run: pytest loader
+
+  api:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: weather
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U test -d weather"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DB_USER: test
+      DB_PASS: test
+      DB_HOST: localhost
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.15'
+      - run: pip install -r api/requirements.txt pytest==9.2.0 httpx2==2.18.2
+      - run: psql -h localhost -U test -d weather -v ON_ERROR_STOP=1 -f schema.sql
+        env:
+          PGPASSWORD: test
+      - run: pytest api
