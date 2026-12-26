@@ -5,6 +5,7 @@ from pathlib import Path
 
 import psycopg
 from fastapi import FastAPI, HTTPException, Query
+from models import Accuracy, Forecast, Health
 from psycopg.rows import dict_row
 
 ACCURACY_SQL = Path('accuracy.sql').read_text()
@@ -25,7 +26,7 @@ def get_conn_string():
     return f'postgresql://{db_user}:{db_pass}@{db_host}:5432/weather'
 
 @app.get('/api/health')
-def health():
+def health() -> Health:
     conn_string = get_conn_string()
     with psycopg.connect(conn_string, row_factory=dict_row) as conn, conn.cursor() as cur:
         cur.execute('''
@@ -34,11 +35,11 @@ def health():
                     ''')
         latest = cur.fetchone()['latest']
         if latest is None or datetime.now(UTC) - latest >= timedelta(hours=3):
-            raise HTTPException(status_code=503, detail='Database has not received new data for 3 hours')
+            raise HTTPException(status_code=503, detail='Database has not received new data for at least 3 hours')
         return {'latest': latest}
 
 @app.get('/api/forecast')
-def forecast(hours: int = Query(48, ge=1, le=168)):
+def forecast(hours: int = Query(48, ge=1, le=168)) -> list[Forecast]:
     conn_string = get_conn_string()
     with psycopg.connect(conn_string, row_factory=dict_row) as conn, conn.cursor() as cur:
         cur.execute('''
@@ -52,7 +53,7 @@ def forecast(hours: int = Query(48, ge=1, le=168)):
         return cur.fetchall()
 
 @app.get('/api/accuracy')
-def accuracy():
+def accuracy() -> list[Accuracy]:
     conn_string = get_conn_string()
     with psycopg.connect(conn_string, row_factory=dict_row) as conn, conn.cursor() as cur:
         cur.execute(ACCURACY_SQL)
