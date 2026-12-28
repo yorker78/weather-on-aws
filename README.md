@@ -4,15 +4,7 @@ A simple weather forecast checker and evaluator, live at [weather.billyyork.com]
 
 A forecast can change dozens of times before the hour it's predicting. This service saves every version from the National Weather Service's free API, then checks each one against what the station at Milwaukee's airport actually recorded. The goal is to find out how far in advance a forecast becomes accurate.
 
-| Hours ahead | Average miss | Leans |
-|---|---|---|
-| 0-6 | 1.6°F | 0.6°F warm |
-| 6-12 | 1.7°F | 0.8°F warm |
-| 12-24 | 2.0°F | 0.1°F warm |
-| 24-48 | 2.0°F | 0.5°F cold |
-| 48+ | 2.9°F | 2.4°F cold |
-
-That's 4,126 comparisons, but only four days of weather (December 23-27, 2026), so expect the numbers to move.
+As of December 27, 2026, forecasts made less than 6 hours ahead miss by 1.8°F on average, and ones made two or more days ahead miss by 2.9°F. That's 6,386 comparisons, but only about five days of weather, so expect the numbers to move. The [live page](https://weather.billyyork.com) has the current ones.
 
 I built it to learn AWS on something simple but not trivial. The loader has been running hourly on EC2 since December 22.
 
