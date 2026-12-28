@@ -45,7 +45,7 @@ Forecasts are for the top of the hour, but the station reports whenever it wants
 ## What it doesn't do yet
 
 - **No database backups.** The original responses are in S3, but nothing reloads them yet.
-- **No retries.** 6 of the first 100 loads I checked stopped partway. The alarm waits for three misses in a row, so it never went off.
+- **Alarm misses scattered failures.** 6 of the first 100 loads I checked stopped partway. The alarm waits for three misses in a row, so it never went off. The server log showed the weather API timing out, probably from requesting at the top of the hour, so the loader now retries timeouts and common 5XX errors up to 3 times, waiting longer between tries.
 - **Table changes are manual.** It needs migrations.
 - **Accuracy is recalculated on every request.** Once the 30-minute window has passed, the score never changes, so it should be stored.
 - **One station.** More would show whether Milwaukee is typical.

@@ -6,6 +6,8 @@ from datetime import UTC, datetime
 import boto3
 import psycopg
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util import Retry
 
 STATION_ID = 'KMKE'
 HEADERS = {'User-Agent': 'weather-on-aws (https://github.com/yorker78/weather-on-aws)'}
@@ -40,7 +42,10 @@ def get_cardinal_direction(deg):
     return COMPASS[round(deg / 22.5) % 16]
 
 def fetch(url):
-    response = requests.get(url, headers=HEADERS, timeout=20)
+    retry = Retry(total=3, backoff_factor=5, status_forcelist=[500, 502, 503, 504])
+    session = requests.Session()
+    session.mount('https://', HTTPAdapter(max_retries=retry))
+    response = session.get(url, headers=HEADERS, timeout=20)
     response.raise_for_status()
     return response.json()
 
