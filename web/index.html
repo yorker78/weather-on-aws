@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How early can you trust a Milwaukee forecast?</title>
+  <meta name="description" content="National Weather Service forecasts for Milwaukee, checked against what the airport's station recorded.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%23257de0'/></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>How early can you trust a forecast?</h1>
+      <p id="answer">Every hour, this saves the National Weather Service's forecast for Milwaukee, then checks it against what the airport's station recorded.</p>
+      <p id="status" role="status"></p>
+    </header>
+
+    <section>
+      <h2>How far off forecasts have been</h2>
+      <p class="sub">Average miss in °F, by how far ahead the forecast was made</p>
+      <div id="accuracy"><p class="note">Loading…</p></div>
+    </section>
+
+    <section>
+      <h2>The next 48 hours</h2>
+      <p class="sub">Latest temperature forecast in °F, Milwaukee time</p>
+      <div id="forecast"><p class="note">Loading…</p></div>
+    </section>
+
+    <footer>
+      <p>Built by <a href="https://www.billyyork.com">Billy York</a>. The <a href="https://github.com/yorker78/weather-on-aws">code and how it works</a> are on GitHub. Data from the <a href="https://www.weather.gov/documentation/services-web-api">National Weather Service</a>.</p>
+    </footer>
+  </main>
+</body>
+</html>

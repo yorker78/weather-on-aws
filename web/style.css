@@ -1,0 +1,56 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --text: #191919;
+  --muted: #666666;
+  --grid: #e4e4e4;
+  --series: #257de0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #191919;
+    --text: #efefef;
+    --muted: #9c9c9c;
+    --grid: #383838;
+    --series: #338ced;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.5 system-ui, sans-serif; }
+main { max-width: 44rem; margin: 0 auto; padding: 3rem 1.25rem 2rem; }
+h1 { margin: 0 0 .75rem; font-size: clamp(1.75rem, 6vw, 2.5rem); line-height: 1.15; text-wrap: balance; }
+h2 { margin: 0; font-size: 1.125rem; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: .15em; }
+#answer { font-size: 1.125rem; }
+#status { margin-top: .75rem; min-height: 1.5em; }
+#status, .sub, .note, footer { color: var(--muted); font-size: .875rem; }
+section { margin-top: 3rem; }
+.sub { margin-bottom: 1rem; }
+footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--grid); }
+
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { font-weight: 400; text-align: left; }
+thead th { color: var(--muted); font-size: .8125rem; padding-bottom: .25rem; }
+td, tbody th { padding: .5rem 0; border-top: 1px solid var(--grid); }
+.num { text-align: right; white-space: nowrap; padding-left: 1rem; }
+.bars th:first-child { width: 8.5rem; padding-right: .75rem; white-space: nowrap; }
+.bar { display: flex; align-items: center; gap: .5rem; }
+.bar span { flex: none; height: 1rem; background: var(--series); border-radius: 0 4px 4px 0; }
+
+.chart { position: relative; }
+svg { display: block; width: 100%; height: 15rem; overflow: visible; touch-action: pan-y; }
+svg:focus-visible { outline: 2px solid var(--series); outline-offset: 4px; }
+svg text { fill: var(--muted); font-size: 12px; }
+.grid { stroke: var(--grid); }
+.line { fill: none; stroke: var(--series); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.dot { fill: var(--series); stroke: var(--bg); stroke-width: 2; }
+.tip { position: absolute; top: 0; padding: .375rem .625rem; background: var(--bg); border: 1px solid var(--grid); border-radius: 6px; font-size: .8125rem; white-space: nowrap; pointer-events: none; }
+.tip b { display: block; font-size: 1rem; }
+details { margin-top: 1rem; font-size: .875rem; }
+summary { cursor: pointer; color: var(--muted); }
+
+@media (max-width: 32rem) {
+  .bars th:first-child { width: 7rem; }
+  .count { display: none; }
+}
