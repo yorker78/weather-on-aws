@@ -8,7 +8,7 @@ from fastapi import FastAPI, HTTPException, Query
 from models import Accuracy, Forecast, Health
 from psycopg.rows import dict_row
 
-ACCURACY_SQL = Path('accuracy.sql').read_text()
+ACCURACY_SQL = Path(__file__).with_name('accuracy.sql').read_text()
 
 app = FastAPI()
 

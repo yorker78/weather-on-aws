@@ -9,5 +9,7 @@ Type=oneshot
 User=root
 WorkingDirectory=/opt/weather
 ExecStartPre=-/usr/bin/git pull --ff-only
+# The leading - lets the loader run even if the website update fails
+ExecStart=-/bin/bash deploy/web.sh
 ExecStart=/usr/bin/docker compose --env-file /data/weather.env run --rm --build loader
 TimeoutStartSec=15min

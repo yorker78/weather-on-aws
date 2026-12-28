@@ -27,16 +27,27 @@ services:
   
   api:
     build: ./api
+    restart: unless-stopped
     environment:
       DB_HOST: db
-      DB_USER: ${DB_USER}
-      DB_PASS: ${DB_PASS}
+      # The server uses a read-only login, set up by deploy/web.sh
+      DB_USER: ${API_DB_USER:-${DB_USER}}
+      DB_PASS: ${API_DB_PASS:-${DB_PASS}}
     depends_on:
       db:
         condition: service_healthy
     ports: ["127.0.0.1:8000:8000"]
+
+  caddy:
+    build: ./web
+    restart: unless-stopped
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+    depends_on: [api]
+    ports: ["${HTTP_PORT:-80}:80", "443:443"]
     volumes:
-      - ./accuracy.sql:/app/accuracy.sql:ro
+      - ${CADDY_DATA_DIR:-caddy}:/data  # HTTPS certificates
 
 volumes:
   pgdata:
+  caddy:
